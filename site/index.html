@@ -44,7 +44,8 @@
 					<a data-system="Linux" href="https://github.com/officefloor/OfficeBootstrap/releases/latest/download/OfficeAssistant-linux-x64.tar.gz">Linux</a>.</p>
 				<!-- Until the Windows program is signed -->
 				<p class="others" id="windows" hidden>If Windows says it doesn't know it, press <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
-				<p class="soon" id="phone" hidden><strong>You'll need a computer for this</strong>Open officefloor.net on your Windows, Mac or Linux computer to download it.</p>
+				<p class="soon" id="mac" hidden><strong>Mac download coming soon</strong>It's ready for Windows and Linux today.</p>
+				<p class="soon" id="phone" hidden><strong>You'll need a computer for this</strong>Open officefloor.net on your laptop or desktop computer to download it.</p>
 				<!-- /released -->
 				<!-- unreleased -->
 				<p class="soon"><strong>Download coming soon</strong>Windows, Mac and Linux</p>
@@ -92,6 +93,9 @@
 				button.href = link.href;
 				button.textContent = `Download for ${system}`;
 				show('windows', system === 'Windows');
+			} else if (system === 'Mac') {
+				show('download', false);
+				show('mac', true);
 			}
 		}
 	}

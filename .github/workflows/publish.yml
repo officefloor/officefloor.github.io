@@ -30,12 +30,17 @@ jobs:
           path: main
 
       # The program's downloads must work before the page offers them
+      # A release may be out before its Mac download, which the page then says is
+      # coming soon
       - name: Every download is there
         run: |
-          for FILE in OfficeAssistant-windows-x64.exe OfficeAssistant-macos.zip OfficeAssistant-linux-x64.tar.gz; do
-            curl --fail --silent --show-error --location --head --output /dev/null \
-              "https://github.com/officefloor/OfficeBootstrap/releases/latest/download/$FILE"
+          DOWNLOADS=https://github.com/officefloor/OfficeBootstrap/releases/latest/download
+          for FILE in OfficeAssistant-windows-x64.exe OfficeAssistant-linux-x64.tar.gz; do
+            curl --fail --silent --show-error --location --head --output /dev/null "$DOWNLOADS/$FILE"
           done
+          if [[ "$(curl --silent --location --head --retry 3 --output /dev/null --write-out '%{http_code}' "$DOWNLOADS/OfficeAssistant-macos.zip")" == 404 ]]; then
+            echo "WITHOUT_MAC=--without-mac" >> "$GITHUB_ENV"
+          fi
 
       - uses: actions/checkout@v7
         with:
@@ -44,7 +49,7 @@ jobs:
 
       - name: Build
         run: |
-          main/scripts/build.py pages
+          main/scripts/build.py pages $WITHOUT_MAC
           # What an AI reads of OfficeFloor, as its own site has it
           for FILE in AGENTS.md llms.txt llms-full.txt; do
             curl --fail --silent --show-error --output "pages/docs/$FILE" "https://framework.officefloor.net/$FILE"

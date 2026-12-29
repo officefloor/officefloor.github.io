@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Builds the site into a checkout of gh-pages, over what is there.
 
-    scripts/build.py <checkout of gh-pages> [--unreleased]
+    scripts/build.py <checkout of gh-pages> [--unreleased | --without-mac]
 
 --unreleased says the download is coming soon, in place of offering it.
+--without-mac says so of the Mac alone, when the newest release has none.
 
 Every old page in redirects.tsv becomes a small page sending people to where it
 is now. The Javadoc's pages go, as 404.html sends each to the same address on the
@@ -49,7 +50,13 @@ def main():
 	shutil.copytree(ROOT / "site", docs, dirs_exist_ok=True)
 	drop = "released" if "--unreleased" in sys.argv[2:] else "unreleased"
 	first = docs / "index.html"
-	first.write_text(re.sub(rf"\s*<!-- {drop} -->.*?<!-- /{drop} -->", "", first.read_text(), flags=re.S))
+	page = re.sub(rf"\s*<!-- {drop} -->.*?<!-- /{drop} -->", "", first.read_text(), flags=re.S)
+	if "--without-mac" in sys.argv[2:]:
+		page, changed = re.subn(r'<a data-system="Mac"[^>]*>Mac</a> or\s*(<a data-system="Linux"[^>]*>Linux</a>)\.', r"or \1. Mac is coming soon.", page)
+		page = page.replace("Windows</a>,", "Windows</a>")
+		if changed != 1:
+			sys.exit("The Mac download was not found to take out")
+	first.write_text(page)
 	print(f"{count} old pages now send people on")
 
 
