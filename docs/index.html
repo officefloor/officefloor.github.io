@@ -35,9 +35,18 @@
 			<div>
 				<h1>Build <span class="it">IT</span> yourself</h1>
 				<p class="lede"><strong>Just talk to Office Assistant. Get a website.</strong></p>
-				<!-- unreleased -->
-				<p class="soon"><strong>Download coming soon</strong>Windows, Mac and Linux</p>
-				<!-- /unreleased -->
+				<!-- released -->
+				<!-- Each is the newest release's, so this page never changes for a release -->
+				<a class="press" id="download" href="https://github.com/officefloor/OfficeBootstrap/releases/latest">Download Office Assistant</a>
+				<p class="others" id="others">For
+					<a data-system="Windows" href="https://github.com/officefloor/OfficeBootstrap/releases/latest/download/OfficeAssistant-windows-x64.exe">Windows</a>,
+					<a data-system="Mac" href="https://github.com/officefloor/OfficeBootstrap/releases/latest/download/OfficeAssistant-macos.zip">Mac</a> or
+					<a data-system="Linux" href="https://github.com/officefloor/OfficeBootstrap/releases/latest/download/OfficeAssistant-linux-x64.tar.gz">Linux</a>.</p>
+				<!-- Until the Windows program is signed -->
+				<p class="others" id="windows" hidden>If Windows says it doesn't know it, press <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
+				<p class="soon" id="mac" hidden><strong>Mac download coming soon</strong>It's ready for Windows and Linux today.</p>
+				<p class="soon" id="phone" hidden><strong>You'll need a computer for this</strong>Open officefloor.net on your laptop or desktop computer to download it.</p>
+				<!-- /released -->
 				<p class="free"><strong>Free on your own computer. Always.</strong> <a href="/why-free/">Here's why</a></p>
 			</div>
 			<ol class="floor big" aria-label="How it works">
@@ -63,16 +72,28 @@
 </main>
 <footer><div class="inner"><a href="https://github.com/officefloor/OfficeAssistant/blob/main/LICENSE.txt">Open source</a>. Looking for <a href="https://framework.officefloor.net/">OfficeFloor</a>?</div></footer>
 <script>
-	// The one button is for the person's own system. A phone can not run it, so keeps the plain button
+	// The one button is for the person's own system. A phone or tablet can not run
+	// it, so is told so. Any other system keeps the plain button, and every download
 	{
 		const told = navigator.userAgent;
-		const system = /Android|iPhone|iPad|Mobile/.test(told) || (/Mac/.test(told) && navigator.maxTouchPoints > 1) ? null
-			: /Windows/.test(told) ? 'Windows' : /Mac/.test(told) ? 'Mac' : /Linux|X11/.test(told) ? 'Linux' : null;
-		const link = system && document.querySelector(`[data-system="${system}"]`);
-		if (link) {
-			const button = document.getElementById('download');
-			button.href = link.href;
-			button.textContent = `Download for ${system}`;
+		const show = (id, shown) => { const part = document.getElementById(id); if (part) part.hidden = !shown; };
+		// An iPad says it is a Mac, though no Mac is touched
+		if (/Android|iPhone|iPad|iPod|Mobile/.test(told) || (/Macintosh/.test(told) && navigator.maxTouchPoints > 1)) {
+			if (document.getElementById('phone')) for (const id of ['download', 'others']) show(id, false);
+			show('phone', true);
+		} else {
+			const system = /Windows/.test(told) ? 'Windows' : /Macintosh/.test(told) ? 'Mac'
+				: /Linux/.test(told) && !/aarch64|arm/i.test(told) ? 'Linux' : null;
+			const link = system && document.querySelector(`[data-system="${system}"]`);
+			if (link) {
+				const button = document.getElementById('download');
+				button.href = link.href;
+				button.textContent = `Download for ${system}`;
+				show('windows', system === 'Windows');
+			} else if (system === 'Mac') {
+				show('download', false);
+				show('mac', true);
+			}
 		}
 	}
 </script>
