@@ -23,7 +23,7 @@ runs:
       run: |
         VERSION="$(git ls-remote --tags origin 'v*' | sed -n 's|.*refs/tags/v\([0-9]*\.[0-9]*\.[0-9]*\)$|\1|p' | sort -V | tail -1)"
         UNRELEASED=""
-        [[ -n "$VERSION" ]] || { UNRELEASED="--unreleased"; VERSION="$(cat platform/pom.xml bom/pom.xml 2>/dev/null | sed -n 's|.*<revision>\(.*\)-SNAPSHOT</revision>.*|\1|p' | head -1)"; }
+        [[ -n "$VERSION" ]] || { UNRELEASED="--unreleased"; VERSION="$({ cat platform/pom.xml bom/pom.xml 2>/dev/null || true; } | sed -n 's|.*<revision>\(.*\)-SNAPSHOT</revision>.*|\1|p' | head -1)"; }
         (cd "$GITHUB_ACTION_PATH" && npx --yes pnpm@12.26.0 install --frozen-lockfile)
         node "$GITHUB_ACTION_PATH/build.mjs" "$PWD" "$VERSION" "$RUNNER_TEMP/site" $UNRELEASED
 
