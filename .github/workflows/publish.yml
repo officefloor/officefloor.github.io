@@ -1,0 +1,60 @@
+# Publishes the site to the gh-pages branch, served at https://officefloor.net.
+# Run by hand from the Actions page, on main.
+
+name: Publish
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gh-pages
+  cancel-in-progress: false
+
+jobs:
+
+  publish:
+    name: Publish
+    runs-on: ubuntu-latest
+    steps:
+      - name: Only from main
+        if: github.ref != 'refs/heads/main'
+        run: |
+          echo "Publish from main, not ${GITHUB_REF_NAME}"
+          exit 1
+
+      - uses: actions/checkout@v7
+        with:
+          path: main
+
+      # The program's downloads must work before the page offers them
+      - name: Every download is there
+        run: |
+          for FILE in OfficeAssistant-windows-x64.exe OfficeAssistant-macos.zip OfficeAssistant-linux-x64.tar.gz; do
+            curl --fail --silent --show-error --location --head --output /dev/null \
+              "https://github.com/officefloor/OfficeBootstrap/releases/latest/download/$FILE"
+          done
+
+      - uses: actions/checkout@v7
+        with:
+          ref: gh-pages
+          path: pages
+
+      - name: Build
+        run: |
+          main/scripts/build.py pages
+          # What an AI reads of OfficeFloor, as its own site has it
+          for FILE in AGENTS.md llms.txt llms-full.txt; do
+            curl --fail --silent --show-error --output "pages/docs/$FILE" "https://framework.officefloor.net/$FILE"
+          done
+
+      - name: Publish
+        working-directory: pages
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --all
+          git diff --cached --quiet || git commit --quiet --message "Publish the site from ${GITHUB_SHA}"
+          git push --quiet origin HEAD:gh-pages

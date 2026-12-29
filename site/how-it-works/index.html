@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>How it works: Office Assistant</title>
+	<meta name="description" content="The architecture of Office Assistant: an open source development environment on OfficeFloor and AWS, with a layer on top for people who are not technical.">
+	<link rel="canonical" href="https://officefloor.net/how-it-works/">
+	<link rel="icon" href="/logo.svg" type="image/svg+xml">
+	<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+	<div class="inner">
+		<a class="home" href="/"><img src="/logo.svg" alt="">Office Assistant</a>
+		<details class="menu">
+			<summary>For developers</summary>
+			<ul>
+				<li><a href="/how-it-works/">How it works<span>The architecture, and what each part is for</span></a></li>
+				<li><a href="https://framework.officefloor.net/">OfficeFloor<span>The Java framework</span></a></li>
+				<li><a href="https://spring.officefloor.net/">OfficeSpring<span>OfficeFloor for Spring Boot</span></a></li>
+				<li><a href="https://cloud.officefloor.net/">OfficeCloud<span>Its cloud services</span></a></li>
+				<li><a href="https://github.com/officefloor">Source on GitHub</a></li>
+			</ul>
+		</details>
+	</div>
+</header>
+<main>
+	<section class="part shade">
+		<div class="inner">
+			<h1>How it works</h1>
+			<p>Office Assistant is two things: a development environment that is useful on its own, and a layer on top for people who are not technical. The AI does a developer's work inside fixed steps. The build, the tests and the running application decide what passes, never the AI.</p>
+		</div>
+	</section>
+	<section class="part">
+		<div class="inner">
+			<h2>For the business owner</h2>
+			<ul class="layers">
+				<li><a href="https://github.com/officefloor/OfficeBootstrap">OfficeBootstrap</a><span>The download. One native program that sets up what is needed, and starts the rest in containers.</span></li>
+				<li><a href="https://github.com/officefloor/OfficeAssistant">OfficeAssistant</a><span>The page the person works in. It takes each change from questions to live, and decides when a step has passed.</span></li>
+				<li><a href="https://github.com/officefloor/OfficeAssistant/blob/main/docs/ai-interface.md">AI providers</a><span>One image for each, such as Claude and Gemini, all behind the same interface, so any can be swapped for another.</span></li>
+			</ul>
+			<h2>The development environment</h2>
+			<ul class="layers">
+				<li><a href="https://github.com/officefloor/OfficeBuild">OfficeBuild</a><span>Builds, runs locally, tests and deploys an application. Its MCP server is how an AI does the same.</span></li>
+				<li><a href="https://github.com/officefloor/OfficeAuthentication">OfficeAuthentication</a><span>Ways of signing in, such as a password, Google or Facebook, each a plug in.</span></li>
+				<li><a href="https://cloud.officefloor.net/">OfficeCloud</a><span>Database, files, email, secrets and more. Each describes its own infrastructure.</span></li>
+				<li><a href="https://github.com/officefloor/OfficeTemplate">OfficeTemplate</a><span>What a new application starts from: a React front end, an OfficeFloor back end, and the guidance an AI follows.</span></li>
+				<li><a href="https://framework.officefloor.net/">OfficeFloor</a><span>The Java framework beneath it all. Each endpoint is one YAML file of small functions.</span></li>
+			</ul>
+		</div>
+	</section>
+	<section class="part shade">
+		<div class="inner">
+			<h2>Where it runs</h2>
+			<div class="places">
+				<div>
+					<h3>On the person's computer, in Docker</h3>
+					<ul class="floor">
+						<li><strong>officeassistant</strong><span>The page, OfficeBuild and its MCP server, AWS Emulator, and the browser showing the application being tried.</span></li>
+						<li><strong>officeassistant-ai</strong><span>The chosen AI's agent. It asks OfficeBuild to build and test, over the Docker network.</span></li>
+					</ul>
+				</div>
+				<div>
+					<h3>In their own AWS account</h3>
+					<ul class="floor one">
+						<li><strong>The live application</strong><span>Lambda and CloudFront, with its code and release pipeline beside it. Nothing of theirs is held by us.</span></li>
+					</ul>
+				</div>
+			</div>
+		</div>
+	</section>
+	<section class="part">
+		<div class="inner two">
+			<div>
+				<h2>How a change goes live</h2>
+				<p>Each change is a branch in Git, with one commit for each prompt. A step that fails goes back to the AI, and after three tries, to the person.</p>
+			</div>
+			<ol class="steps">
+				<li><b>Questions.</b> The AI asks until the requirements are written down.</li>
+				<li><b>Prototype.</b> It builds, and the person tries each prompt in a window.</li>
+				<li><b>Tests.</b> It writes black box tests from what the person asked for and did.</li>
+				<li><b>Clean code.</b> It makes the change again, and those tests must pass unchanged.</li>
+				<li><b>Final review.</b> The person tries it once more, and says it looks good.</li>
+				<li><b>Security.</b> The AI attacks the running application, and fixes what it finds.</li>
+				<li><b>Live.</b> The release pipeline deploys it, and only then is it merged into main.</li>
+			</ol>
+		</div>
+	</section>
+	<section class="part shade">
+		<div class="inner two">
+			<h2>In full</h2>
+			<ul class="plain">
+				<li><a href="https://github.com/officefloor/OfficeAssistant/blob/main/docs/architecture.md">Architecture</a>, and the reasons behind it</li>
+				<li><a href="https://github.com/officefloor/OfficeAssistant/blob/main/docs/lifecycle.md">Lifecycle</a>, every step of a change</li>
+				<li><a href="https://github.com/officefloor/OfficeAssistant/blob/main/docs/ai-interface.md">AI interface</a>, for adding a provider</li>
+				<li><a href="https://github.com/officefloor/OfficeCloud/blob/main/docs/design.md">OfficeCloud's design</a></li>
+				<li><a href="https://github.com/officefloor/OfficeBuild/blob/main/docs/design.md">OfficeBuild's design</a></li>
+			</ul>
+		</div>
+	</section>
+</main>
+<footer><div class="inner">Open source, under the <a href="https://github.com/officefloor/OfficeAssistant/blob/main/LICENSE.txt">Apache 2.0 licence</a>.</div></footer>
+</body>
+</html>
