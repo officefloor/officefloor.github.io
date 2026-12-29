@@ -90,7 +90,8 @@ ol.steps li { padding: 0.8rem 0; border-top: 1px solid var(--rule); }
 .it { color: var(--link); }
 .top h1 { font-size: clamp(2.6rem, 6vw, 4rem); }
 
-/* Each step but the first stays on one line, whatever the screen */
-.big li { padding-right: 0.4rem; }
+/* Each step but the first stays on one line, its words sized by its room */
+.big li { padding-right: 0.4rem; container-type: inline-size; }
+.big li strong { font-size: min(1.5rem, 13.8cqw); }
 .big li:nth-child(n+2) strong { white-space: nowrap; }
-@media (max-width: 26rem) { .big { grid-template-columns: repeat(2, minmax(0, 1fr)); } .big li, .big li:nth-child(2), .big li:nth-child(3) { grid-column: span 1 !important; } .big li { padding: 1rem 0.4rem 1rem 0.9rem; } .big strong { font-size: 1.15rem; } }
+@media (max-width: 70rem) { .big { grid-template-columns: repeat(2, minmax(0, 1fr)); } .big li, .big li:nth-child(2), .big li:nth-child(3) { grid-column: span 1 !important; } .big li { padding: 1rem 0.4rem 1rem 0.9rem; } .big li:nth-child(3)::after { display: none; } }
