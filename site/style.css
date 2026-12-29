@@ -87,3 +87,5 @@ ol.steps li { padding: 0.8rem 0; border-top: 1px solid var(--rule); }
 .yours li { border-top: 4px solid var(--wall); padding-top: 0.8rem; font-size: 1.25rem; font-weight: 700; }
 @media (max-width: 52rem) { .yours { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .big li { min-height: 6.5rem; } .big strong { font-size: 1.3rem; } }
 @media (max-width: 26rem) { .big { grid-template-columns: repeat(5, minmax(0, 1fr)); } .big li { grid-column: span 3 !important; padding: 1rem; } .big li:nth-child(2), .big li:nth-child(3) { grid-column: span 2 !important; } .big li:nth-child(3)::after { display: none; } }
+.it { color: var(--link); }
+.top h1 { font-size: clamp(2.6rem, 6vw, 4rem); }
