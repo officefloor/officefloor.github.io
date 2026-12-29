@@ -14,8 +14,6 @@ The page people download Office Assistant from, at https://officefloor.net.
 
 To see one, with the repository beside this one and built: `(cd docs-site && pnpm install) && node docs-site/build.mjs ../OfficeBuild 1.0.0 /tmp/site`.
 
-`How it works` in `docs-site/build.mjs` changes to `https://officefloor.net/how-it-works/` once this site is published.
-
 OfficeFloor's own site is https://framework.officefloor.net, published from [OfficeFloor](https://github.com/officefloor/OfficeFloor).
 The plan is step 21 of [Office Assistant's lifecycle](https://github.com/officefloor/OfficeAssistant/blob/main/docs/lifecycle.md).
 

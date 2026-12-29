@@ -34,8 +34,7 @@ const SITES = [
 	['OfficeCloud', 'https://cloud.officefloor.net', 'The components: database, key value store, files, email, sign in and hosting'],
 	['OfficeAuthentication', 'https://authentication.officefloor.net', 'Each way of signing in: a password, Google, Facebook and others'],
 	['OfficeFloor', 'https://framework.officefloor.net', 'The Java framework the back end is written in'],
-	// Until officefloor.net is swapped. Then https://officefloor.net/how-it-works/
-	['How it works', 'https://github.com/officefloor/OfficeAssistant/blob/main/docs/architecture.md', 'How all of it hangs together']
+	['How it works', 'https://officefloor.net/how-it-works/', 'How all of it hangs together']
 ];
 const NOTICE = `The first release, ${version}, is on its way. Until it is on Maven Central, build it from its <a href="${site.repository}">source</a>.`;
 const others = SITES.filter(([name]) => name !== site.name);
