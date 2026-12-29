@@ -75,7 +75,6 @@ ol.steps li { padding: 0.8rem 0; border-top: 1px solid var(--rule); }
 .words h2 { margin-top: 2.5rem; }
 .words h2:first-child { margin-top: 0; }
 .words p { max-width: none; }
-.words .plain { margin-bottom: 1.5rem; }
 .sponsor { background: var(--field); padding: 1.5rem; margin: 2.5rem 0 1.5rem; }
 .sponsor h2 { margin-top: 0; }
 .sponsor p:last-child { margin: 0; }
