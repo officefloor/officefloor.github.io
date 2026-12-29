@@ -1,0 +1,34 @@
+# Publishes a repository's documentation site to its gh-pages branch, once the
+# repository is checked out and built. Used by the Site workflow of OfficeCloud,
+# OfficeAuthentication and OfficeBuild, so the three look and read as one.
+name: Publish a documentation site
+description: Builds site/site.json's pages, for people and for their AI, and publishes them to gh-pages
+
+inputs:
+  path:
+    description: Folder the repository is checked out in
+    default: .
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v7
+      with:
+        node-version: 22
+
+    # The version last released. Before the first release, the one in development
+    - name: Build
+      shell: bash
+      working-directory: ${{ inputs.path }}
+      run: |
+        VERSION="$(git ls-remote --tags origin 'v*' | sed -n 's|.*refs/tags/v\([0-9]*\.[0-9]*\.[0-9]*\)$|\1|p' | sort -V | tail -1)"
+        UNRELEASED=""
+        [[ -n "$VERSION" ]] || { UNRELEASED="--unreleased"; VERSION="$(cat platform/pom.xml bom/pom.xml 2>/dev/null | sed -n 's|.*<revision>\(.*\)-SNAPSHOT</revision>.*|\1|p' | head -1)"; }
+        (cd "$GITHUB_ACTION_PATH" && npx --yes pnpm@12.26.0 install --frozen-lockfile)
+        node "$GITHUB_ACTION_PATH/build.mjs" "$PWD" "$VERSION" "$RUNNER_TEMP/site" $UNRELEASED
+
+    - uses: peaceiris/actions-gh-pages@v4
+      with:
+        github_token: ${{ github.token }}
+        publish_dir: ${{ runner.temp }}/site
+        publish_branch: gh-pages

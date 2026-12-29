@@ -8,6 +8,14 @@ The page people download Office Assistant from, at https://officefloor.net.
 * `scripts/build.py` builds both over a checkout of the `gh-pages` branch, which GitHub Pages serves from `docs/`.
 * The Publish workflow, run by hand on `main`, publishes it. It stops if a download is missing.
 
+## docs-site
+
+`docs-site/` builds the documentation sites of [OfficeBuild](https://build.officefloor.net), [OfficeCloud](https://cloud.officefloor.net) and [OfficeAuthentication](https://authentication.officefloor.net), so the three look and read as one. Each repository holds its own content, in its `site/`, and its Site workflow uses this as an action. Each page is also given as Markdown, with `AGENTS.md`, `llms.txt` and `llms-full.txt`, for an AI. A change here reaches each site when its Site workflow is next run.
+
+To see one, with the repository beside this one and built: `(cd docs-site && pnpm install) && node docs-site/build.mjs ../OfficeBuild 1.0.0 /tmp/site`.
+
+`How it works` in `docs-site/build.mjs` changes to `https://officefloor.net/how-it-works/` once this site is published.
+
 OfficeFloor's own site is https://framework.officefloor.net, published from [OfficeFloor](https://github.com/officefloor/OfficeFloor).
 The plan is step 21 of [Office Assistant's lifecycle](https://github.com/officefloor/OfficeAssistant/blob/main/docs/lifecycle.md).
 
