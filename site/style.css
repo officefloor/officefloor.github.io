@@ -33,9 +33,12 @@ header .home { display: flex; align-items: center; gap: 0.6rem; margin-right: au
 h1 { font-size: clamp(2.2rem, 5vw, 3.25rem); line-height: 1.07; letter-spacing: -0.02em; margin: 0 0 1rem; text-wrap: balance; }
 h2 { font-size: 1.65rem; line-height: 1.2; letter-spacing: -0.01em; margin: 0 0 0.75rem; text-wrap: balance; }
 p { margin: 0 0 1rem; max-width: 38rem; }
-.press { display: inline-block; background: var(--press); color: var(--press-ink); font-weight: 700; font-size: 1.2rem; text-decoration: none; padding: 0.9rem 1.6rem; border-radius: 0.8rem; margin: 0.5rem 0 1rem; }
+/* The one thing to do on the page, so it has room around it */
+.press { display: inline-flex; align-items: center; gap: 0.9rem; background: var(--press); color: var(--press-ink); font-weight: 700; font-size: 1.5rem; line-height: 1.2; text-decoration: none; padding: 1.25rem 2.1rem; border-radius: 0.9rem; margin: 1.5rem 0 2rem; }
+.press svg { flex: none; width: 1.9rem; height: 1.9rem; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 .press:hover { text-decoration: underline; }
-.others { color: var(--muted); font-size: 1rem; }
+.others { color: var(--muted); font-size: 1rem; margin-bottom: 0.4rem; }
+.others ~ .free { margin-top: 2rem; }
 .free { font-size: 1.2rem; }
 .soon { border-top: 2px solid var(--wall); padding-top: 0.9rem; margin: 0 0 1.25rem; color: var(--muted); }
 .soon strong { display: block; color: var(--ink); font-size: 1.2rem; }
