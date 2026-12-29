@@ -36,7 +36,7 @@ p { margin: 0 0 1rem; max-width: 38rem; }
 .press:hover { text-decoration: underline; }
 .others { color: var(--muted); font-size: 1rem; }
 .free { font-size: 1.2rem; }
-.soon { border-top: 2px solid var(--wall); padding-top: 0.9rem; margin: 1.5rem 0 0; color: var(--muted); }
+.soon { border-top: 2px solid var(--wall); padding-top: 0.9rem; margin: 0 0 1.25rem; color: var(--muted); }
 .soon strong { display: block; color: var(--ink); font-size: 1.2rem; }
 .floor { list-style: none; margin: 0; padding: 8px; background: var(--wall); display: grid; gap: 8px; grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .floor li { position: relative; background: var(--room); padding: 1.3rem 1.2rem 1.6rem; grid-column: span 3; }
@@ -78,3 +78,12 @@ ol.steps li { padding: 0.8rem 0; border-top: 1px solid var(--rule); }
 .sponsor { background: var(--field); padding: 1.5rem; margin: 2.5rem 0 1.5rem; }
 .sponsor h2 { margin-top: 0; }
 .sponsor p:last-child { margin: 0; }
+
+/* The first page, taken in at a glance */
+.lede { font-size: 1.4rem; line-height: 1.35; margin-bottom: 1.75rem; }
+.big li { display: flex; align-items: center; min-height: 8.5rem; }
+.big strong { font-size: 1.5rem; line-height: 1.2; margin: 0; }
+.yours { list-style: none; margin: 1.25rem 0 1.5rem; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; }
+.yours li { border-top: 4px solid var(--wall); padding-top: 0.8rem; font-size: 1.25rem; font-weight: 700; }
+@media (max-width: 52rem) { .yours { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .big li { min-height: 6.5rem; } .big strong { font-size: 1.3rem; } }
+@media (max-width: 26rem) { .big { grid-template-columns: repeat(5, minmax(0, 1fr)); } .big li { grid-column: span 3 !important; padding: 1rem; } .big li:nth-child(2), .big li:nth-child(3) { grid-column: span 2 !important; } .big li:nth-child(3)::after { display: none; } }
