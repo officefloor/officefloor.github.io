@@ -36,7 +36,9 @@
 				<p class="lede"><strong>Just talk to Office Assistant. Get a website.</strong></p>
 				<!-- released -->
 				<!-- Each is the newest release's, so this page never changes for a release -->
-				<a class="press" id="download" href="https://github.com/officefloor/OfficeBootstrap/releases/latest">Download Office Assistant</a>
+				<a class="press" id="download" href="https://github.com/officefloor/OfficeBootstrap/releases/latest">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M6.5 10 12 15.5 17.5 10M4 20.5h16"/></svg>
+					<span id="press">Download Office Assistant</span></a>
 				<p class="others" id="others">For
 					<a data-system="Windows" href="https://github.com/officefloor/OfficeBootstrap/releases/latest/download/OfficeAssistant-windows-x64.exe">Windows</a>,
 					<a data-system="Mac" href="https://github.com/officefloor/OfficeBootstrap/releases/latest/download/OfficeAssistant-macos.zip">Mac</a> or
@@ -87,7 +89,7 @@
 			if (link) {
 				const button = document.getElementById('download');
 				button.href = link.href;
-				button.textContent = `Download for ${system}`;
+				document.getElementById('press').textContent = `Download for ${system}`;
 				show('windows', system === 'Windows');
 			} else if (system === 'Mac') {
 				show('download', false);
