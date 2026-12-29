@@ -35,6 +35,8 @@ p { margin: 0 0 1rem; max-width: 38rem; }
 .press { display: inline-block; background: var(--press); color: var(--press-ink); font-weight: 700; font-size: 1.2rem; text-decoration: none; padding: 0.9rem 1.6rem; border-radius: 0.8rem; margin: 0.5rem 0 1rem; }
 .press:hover { text-decoration: underline; }
 .others { color: var(--muted); font-size: 1rem; }
+.soon { border-top: 2px solid var(--wall); padding-top: 0.9rem; margin: 1.5rem 0 0; color: var(--muted); }
+.soon strong { display: block; color: var(--ink); font-size: 1.2rem; }
 .floor { list-style: none; margin: 0; padding: 8px; background: var(--wall); display: grid; gap: 8px; grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .floor li { position: relative; background: var(--room); padding: 1.3rem 1.2rem 1.6rem; grid-column: span 3; }
 .floor li:nth-child(2), .floor li:nth-child(3) { grid-column: span 2; }
@@ -64,6 +66,5 @@ footer { color: var(--muted); padding-block: 1.75rem; font-size: 1rem; }
 ol.steps { margin: 0; padding: 0; list-style: none; }
 ol.steps li { padding: 0.8rem 0; border-top: 1px solid var(--rule); }
 .shade { background: var(--field); }
-.shade .inner { padding-block: 0; }
 @media (max-width: 52rem) { .places { grid-template-columns: minmax(0, 1fr); gap: 2rem; } }
 @media (max-width: 34rem) { .layers li { grid-template-columns: minmax(0, 1fr); } .places .floor { grid-template-columns: minmax(0, 1fr); } }

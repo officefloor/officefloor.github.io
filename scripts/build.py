@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Builds the site into a checkout of gh-pages, over what is there.
 
-    scripts/build.py <checkout of gh-pages>
+    scripts/build.py <checkout of gh-pages> [--unreleased]
+
+--unreleased says the download is coming soon, in place of offering it.
 
 Every old page in redirects.tsv becomes a small page sending people to where it
 is now. The Javadoc's pages go, as 404.html sends each to the same address on the
@@ -10,6 +12,7 @@ and pictures other sites show, is left as it is.
 """
 import html
 import pathlib
+import re
 import shutil
 import sys
 
@@ -44,6 +47,9 @@ def main():
 		target.write_text(PAGE.format(to=html.escape(to, quote=True), script=repr(to)))
 		count += 1
 	shutil.copytree(ROOT / "site", docs, dirs_exist_ok=True)
+	drop = "released" if "--unreleased" in sys.argv[2:] else "unreleased"
+	first = docs / "index.html"
+	first.write_text(re.sub(rf"\s*<!-- {drop} -->.*?<!-- /{drop} -->", "", first.read_text(), flags=re.S))
 	print(f"{count} old pages now send people on")
 
 
