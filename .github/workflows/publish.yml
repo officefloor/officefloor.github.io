@@ -38,7 +38,7 @@ jobs:
           for FILE in OfficeAssistant-windows-x64.exe OfficeAssistant-linux-x64.tar.gz; do
             curl --fail --silent --show-error --location --head --output /dev/null "$DOWNLOADS/$FILE"
           done
-          if [[ "$(curl --silent --location --head --retry 3 --output /dev/null --write-out '%{http_code}' "$DOWNLOADS/OfficeAssistant-macos.zip")" == 404 ]]; then
+          if [[ "$(curl --silent --location --head --retry 3 --output /dev/null --write-out '%{http_code}' "$DOWNLOADS/OfficeAssistant-macos.dmg")" == 404 ]]; then
             echo "WITHOUT_MAC=--without-mac" >> "$GITHUB_ENV"
           fi
 
