@@ -18,6 +18,10 @@ a:focus-visible { outline: 3px solid var(--wall); outline-offset: 3px; }
 header .inner { display: flex; align-items: center; gap: 0.6rem; padding-block: 0.9rem; font-weight: 700; }
 header img { width: 1.75rem; height: 1.75rem; }
 header .home { display: flex; align-items: center; gap: 0.6rem; margin-right: auto; color: inherit; text-decoration: none; }
+header .questions { margin-right: 1rem; padding: 0.5rem 0; font-weight: 400; font-size: 1rem; text-decoration: none; }
+header .questions:hover { text-decoration: underline; }
+/* A phone has no room for the name and both links on one line, so the links go beneath */
+@media (max-width: 30rem) { header .inner { flex-wrap: wrap; row-gap: 0; } header .home { width: 100%; } header .questions { margin-right: auto; } }
 /* Kept out of the way of people who are not technical */
 .menu { position: relative; font-weight: 400; font-size: 1rem; }
 .menu summary { cursor: pointer; padding: 0.5rem 0; color: var(--muted); }
